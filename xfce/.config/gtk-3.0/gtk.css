@@ -1,0 +1,44 @@
+/* Topbar baseada no rice Nordic de json1c: https://pastebin.com/N4VFdRB3 */
+#XfcePanelWindow {
+  border: none;
+  border-radius: 0;
+}
+
+#clock-button {
+  background-color: #414b5e;
+  color: #88c0d0;
+  margin: 3px 5px;
+  padding: 5px;
+  border-radius: 7px;
+}
+
+#clock-button:hover,
+#pulseaudio-button:hover {
+  background-color: #596170;
+}
+
+.xfce4-panel .tasklist button {
+  color: #ffffff;
+  background-color: #2e3440;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+  padding: 0 5px;
+}
+
+.xfce4-panel .tasklist button:hover,
+.xfce4-panel .tasklist button:checked {
+  background-color: #3b4252;
+  border-bottom-color: #ffffff;
+}
+
+#pulseaudio-button,
+#xfce4-power-manager-plugin box {
+  background-color: #414b5e;
+  margin: 3px 1px;
+  border-radius: 7px;
+}
+
+#whiskermenu-button {
+  color: #88c0d0;
+}
