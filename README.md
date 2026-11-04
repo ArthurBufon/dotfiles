@@ -23,11 +23,12 @@ dotfiles/
 ├── fonts/        arquivos das fontes JetBrains Mono
 ├── git/          configuração global do Git
 ├── gnome/        configurações de extensões do GNOME
+├── kitty/        configuração e sessões do terminal Kitty
 ├── mpv/          configuração e atalhos do player de mídia
 ├── ptyxis/       perfis do terminal
 ├── redshift/     temperatura de cor e inicialização automática
 ├── screenshots/  prévias do desktop
-├── xfce/         atalhos de teclado e scripts auxiliares
+├── xfce/         painel, estilo, atalhos e scripts auxiliares
 └── zsh/          configuração do shell e dircolors Nord
 ```
 

@@ -10,8 +10,8 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 - Fonte do terminal: JetBrainsMono Nerd Font 10
 - Terminal: Kitty com paleta Nord e transparência de 92%
 - Shell: Zsh com badges pill Starship e eza com ícones
-- Painel: único, superior, 28 px, `#2E3440` com 92% de opacidade
-- Painel: Whisker Menu, lista de janelas, área de notificação, energia e relógio `%H:%M`
+- Painel: único, superior, 30 px, `#2E3440`
+- Painel: Whisker Menu, lista de janelas, área de notificação, áudio, energia e relógio `%H:%M:%S`
 - Área de trabalho: sem ícones
 - Janelas: Picom com cantos de 12 px e sombras discretas
 - Launcher: Rofi com busca fuzzy, ícones e atalho `Super+Space`
@@ -23,6 +23,7 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 xfce4
 xfce4-whiskermenu-plugin
 xfce4-power-manager-plugins
+xfce4-pulseaudio-plugin
 fonts-noto-core
 kitty
 picom

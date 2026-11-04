@@ -1,0 +1,4 @@
+# Perfil Ptyxis: LOCAL - ESQUADRAO
+# UUID: 2f0280d22f69369ad0390b6f6a52960f
+cd ~/projects/esquadrao
+launch --title "LOCAL - ESQUADRAO" zsh -l

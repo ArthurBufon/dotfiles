@@ -1,0 +1,4 @@
+# Perfil Ptyxis: LOCAL - DOTFILES
+# UUID: 48c700f587be0a8cb9c82f516aaa9a33
+cd ~/projects/dotfiles
+launch --title "LOCAL - DOTFILES" zsh -l

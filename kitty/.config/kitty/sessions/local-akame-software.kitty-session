@@ -1,0 +1,4 @@
+# Perfil Ptyxis: LOCAL - AKAME SOFTWARE
+# UUID: 4487eacd1e5c7e52727cf06b6aa55593
+cd ~/projects/akame-software
+launch --title "LOCAL - AKAME SOFTWARE" zsh -l

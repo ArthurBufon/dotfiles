@@ -1,0 +1,4 @@
+# Perfil Ptyxis: LOCAL - 4U
+# UUID: 49896feb8204f335723d93d16a5293ad
+cd ~/projects/4ucertificacoes
+launch --title "LOCAL - 4U" zsh -l

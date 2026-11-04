@@ -1,0 +1,4 @@
+# Perfil Ptyxis: LOCAL - STUDIO ZEN
+# UUID: d3a9195f513f1de5835babb06a52947d
+cd ~/projects/studio-zen
+launch --title "LOCAL - STUDIO ZEN" zsh -l

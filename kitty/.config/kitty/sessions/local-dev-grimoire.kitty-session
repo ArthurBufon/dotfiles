@@ -1,0 +1,4 @@
+# Perfil Ptyxis: LOCAL - DEV GRIMOIRE
+# UUID: 03f50aab48604ebe930287f36a60ee43
+cd ~/projects/dev-grimoire
+launch --title "LOCAL - DEV GRIMOIRE" zsh -l

@@ -10,6 +10,7 @@ sudo apt install -y \
   xfce4 \
   xfce4-whiskermenu-plugin \
   xfce4-power-manager-plugins \
+  xfce4-pulseaudio-plugin \
   fonts-noto-core \
   kitty \
   picom \
@@ -64,53 +65,31 @@ xfconf-query -c xfwm4 -p /general/title_font -s 'Noto Sans Bold 10'
 xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
 ```
 
-Configure um único painel superior, de 28 px, travado e sem ocultação. Deixe os itens nesta ordem:
+### Restaure a topbar
 
-```text
-Whisker Menu · Window Buttons · Separator expansível · Notification Area · Power Manager · Clock
+A topbar salva usa um painel de 30 px no monitor principal, com Whisker Menu, botões de janelas, bandeja, áudio, energia e relógio com segundos. O estilo usa a paleta Nord.
+
+Para restaurar o painel sem que o XFCE sobrescreva o arquivo em cache, encerre a sessão gráfica e entre em um terminal TTY. Substitua `~/dotfiles` pelo caminho do clone, se necessário:
+
+```bash
+mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml ~/.config/gtk-3.0
+cp ~/dotfiles/xfce/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml \
+  ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
+cp ~/dotfiles/xfce/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
 ```
 
-No painel, use cor sólida `#2E3440`, opacidade de 92% e relógio no formato `%H:%M`. Remova ou desative o painel inferior; não apague lançadores caso queira preservá-los para outro uso.
+Entre novamente no XFCE. O painel usa o monitor principal definido nas configurações de tela.
 
 ## 5. Configure o Kitty
 
-Crie `~/.config/kitty/nord.conf`:
+Os arquivos versionados preservam a fonte JetBrainsMono Nerd Font 10, a paleta Nord, opacidade de 92%, tamanho inicial, Zsh, sessão padrão e o seletor de sessões `F7`, seguido de `P`.
 
-```conf
-foreground #D8DEE9
-background #2E3440
-selection_foreground #2E3440
-selection_background #88C0D0
-cursor #88C0D0
-cursor_text_color #2E3440
-active_border_color #88C0D0
-inactive_border_color #4C566A
-
-color0 #3B4252
-color1 #BF616A
-color2 #A3BE8C
-color3 #EBCB8B
-color4 #81A1C1
-color5 #B48EAD
-color6 #88C0D0
-color7 #E5E9F0
-color8 #4C566A
-color9 #BF616A
-color10 #A3BE8C
-color11 #EBCB8B
-color12 #81A1C1
-color13 #B48EAD
-color14 #8FBCBB
-color15 #ECEFF4
+```bash
+mkdir -p ~/.config/kitty
+cp -a ~/dotfiles/kitty/.config/kitty/. ~/.config/kitty/
 ```
 
-Adicione esta linha a `~/.config/kitty/kitty.conf`, preservando o restante do arquivo:
-
-```conf
-include nord.conf
-```
-
-Use `font_family JetBrainsMono Nerd Font` e `font_size 10.0`. Reabra o Kitty para carregar a paleta.
+Reabra o Kitty. Os perfis locais apontam para pastas em `~/projects`; ajuste os caminhos se seus projetos estiverem em outro lugar. As sessões SSH exigem acesso e chaves configurados na nova máquina.
 
 ## 6. Configure o prompt e as listagens
 
