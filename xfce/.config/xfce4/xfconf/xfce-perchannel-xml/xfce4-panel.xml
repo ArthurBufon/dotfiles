@@ -30,7 +30,7 @@
     <property name="panel-3" type="empty">
       <property name="size" type="uint" value="36"/>
       <property name="length" type="uint" value="17"/>
-      <property name="position" type="string" value="p=0;x=2880;y=26"/>
+      <property name="position" type="string" value="p=0;x=2880;y=18"/>
       <property name="output-name" type="string" value="Primary"/>
       <property name="position-locked" type="bool" value="true"/>
       <property name="background-style" type="uint" value="1"/>
@@ -49,7 +49,7 @@
     <property name="panel-4" type="empty">
       <property name="size" type="uint" value="36"/>
       <property name="length" type="uint" value="42"/>
-      <property name="position" type="string" value="p=0;x=3437;y=26"/>
+      <property name="position" type="string" value="p=0;x=3437;y=18"/>
       <property name="output-name" type="string" value="Primary"/>
       <property name="position-locked" type="bool" value="true"/>
       <property name="background-style" type="uint" value="1"/>
@@ -68,7 +68,7 @@
       <property name="icon-size" type="uint" value="18"/>
     </property>
     <property name="panel-1" type="empty">
-      <property name="position" type="string" value="p=0;x=2323;y=26"/>
+      <property name="position" type="string" value="p=0;x=2323;y=18"/>
       <property name="size" type="uint" value="36"/>
       <property name="length" type="uint" value="42"/>
       <property name="output-name" type="string" value="Primary"/>
@@ -90,7 +90,7 @@
     <property name="panel-22" type="empty">
       <property name="position" type="string" value="p=6;x=0;y=0"/>
       <property name="output-name" type="string" value="Primary"/>
-      <property name="size" type="uint" value="48"/>
+      <property name="size" type="uint" value="36"/>
       <property name="length" type="uint" value="1"/>
       <property name="position-locked" type="bool" value="true"/>
       <property name="background-style" type="uint" value="1"/>
