@@ -5,16 +5,22 @@
 }
 
 #clock-button {
-  background-color: #414b5e;
-  color: #88c0d0;
-  margin: 3px 5px;
-  padding: 5px;
-  border-radius: 7px;
+  background: transparent;
+  color: #eceff4;
+  border: 0;
+  box-shadow: none;
+  margin: 3px 4px;
+  padding: 0 10px;
+  border-radius: 6px;
 }
 
-#clock-button:hover,
-#pulseaudio-button:hover {
-  background-color: #596170;
+#clock-button:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+#pulseaudio-button:hover,
+#xfce4-power-manager-plugin box:hover {
+  background-color: rgba(255, 255, 255, 0.10);
 }
 
 .xfce4-panel .tasklist button {
@@ -34,9 +40,11 @@
 
 #pulseaudio-button,
 #xfce4-power-manager-plugin box {
-  background-color: #414b5e;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   margin: 3px 1px;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 
 #whiskermenu-button {

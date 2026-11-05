@@ -5,13 +5,13 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 ## Estado atual
 
 - Tema GTK e XFWM: [Nordic](https://github.com/EliverLara/Nordic)
-- Ícones: [Tela Circle Nord Dark](https://github.com/vinceliuice/Tela-circle-icon-theme)
+- Ícones: [Papirus Dark](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme)
 - Fonte da interface: Noto Sans 10
 - Fonte do terminal: JetBrainsMono Nerd Font 10
 - Terminal: Kitty com paleta Nord e transparência de 92%
 - Shell: Zsh com badges pill Starship e eza com ícones
-- Painel: único, superior, 30 px, `#2E3440`
-- Painel: Whisker Menu, lista de janelas, área de notificação, áudio, energia e relógio `%H:%M:%S`
+- Topbar: três painéis alinhados, 36 px, `#2E3440`, com margem superior de 8 px
+- Painel: Whisker Menu, relógio central com dia da semana e data, área de notificação, áudio e energia
 - Área de trabalho: sem ícones
 - Janelas: Picom com cantos de 12 px e sombras discretas
 - Launcher: Rofi com busca fuzzy, ícones e atalho `Super+Space`
@@ -24,6 +24,7 @@ xfce4
 xfce4-whiskermenu-plugin
 xfce4-power-manager-plugins
 xfce4-pulseaudio-plugin
+papirus-icon-theme
 fonts-noto-core
 kitty
 picom
