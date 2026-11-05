@@ -65,7 +65,7 @@ xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
 
 ### Restaure a topbar
 
-A topbar salva usa três painéis alinhados de 36 px no monitor principal, com Whisker Menu, relógio central, bandeja, áudio e energia. O estilo usa a paleta Nord. A configuração salva corresponde a dois monitores de 1920 × 1080, com o principal à direita; ajuste a posição dos painéis se sua disposição for diferente.
+A topbar salva usa três painéis alinhados de 36 px no monitor principal, com Whisker Menu, relógio central, bandeja, áudio e energia. Um quarto painel transparente reserva espaço para a barra somente no monitor principal. O estilo usa a paleta Nord. A configuração salva corresponde a dois monitores de 1920 × 1080, com o principal à direita; ajuste a posição dos painéis se sua disposição for diferente.
 
 Para restaurar o painel sem que o XFCE sobrescreva o arquivo em cache, encerre a sessão gráfica e entre em um terminal TTY. Substitua `~/dotfiles` pelo caminho do clone, se necessário:
 
@@ -76,13 +76,13 @@ cp ~/dotfiles/xfce/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml \
 cp ~/dotfiles/xfce/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
 ```
 
-Entre novamente no XFCE e reserve espaço para a barra e para uma pequena distância das janelas:
+Entre novamente no XFCE e remova a margem superior global, caso ela esteja configurada:
 
 ```bash
-xfconf-query -c xfwm4 -p /general/margin_top -n -t int -s 48
+xfconf-query -c xfwm4 -p /general/margin_top -n -t int -s 0
 ```
 
-Essa margem superior se aplica também aos outros monitores. Ajuste a posição dos três painéis nas preferências do XFCE se necessário.
+Assim, as janelas podem ocupar toda a altura do segundo monitor. Ajuste a posição dos painéis nas preferências do XFCE se necessário.
 
 ## 5. Configure o Kitty
 
