@@ -14,7 +14,9 @@ sudo apt install -y \
   papirus-icon-theme \
   fonts-noto-core \
   kitty \
+  zsh \
   picom \
+  redshift \
   starship \
   rofi \
   eza \
@@ -29,6 +31,8 @@ cp -a ~/.config/xfce4 ~/backup-xfce-before-nord/
 cp -a ~/.themes ~/backup-xfce-before-nord/ 2>/dev/null || true
 cp -a ~/.local/share/icons ~/backup-xfce-before-nord/icons 2>/dev/null || true
 cp -a ~/.config/rofi ~/backup-xfce-before-nord/ 2>/dev/null || true
+cp -a ~/.config/kitty ~/.config/picom ~/.config/autostart ~/backup-xfce-before-nord/ 2>/dev/null || true
+cp -a ~/.config/starship.toml ~/.config/redshift.conf ~/.zshrc ~/backup-xfce-before-nord/ 2>/dev/null || true
 ```
 
 ## 3. Instale tema e ícones
@@ -44,6 +48,7 @@ Instale também a fonte usada pelo Kitty a partir deste repositório. Ajuste o c
 ```bash
 mkdir -p ~/.local/share/fonts
 cp -a ~/dotfiles/fonts/JetBrainsMonoNerd ~/.local/share/fonts/
+cp -a ~/dotfiles/fonts/JetBrainsMono ~/.local/share/fonts/
 fc-cache -f
 ```
 
@@ -74,6 +79,7 @@ mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml ~/.config/gtk-3.0
 cp ~/dotfiles/xfce/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml \
   ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
 cp ~/dotfiles/xfce/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
+cp -a ~/dotfiles/xfce/.config/xfce4/panel ~/.config/xfce4/
 ```
 
 Entre novamente no XFCE e remova a margem superior global, caso ela esteja configurada:
@@ -83,6 +89,7 @@ xfconf-query -c xfwm4 -p /general/margin_top -n -t int -s 0
 ```
 
 Assim, as janelas podem ocupar toda a altura do segundo monitor. Ajuste a posição dos painéis nas preferências do XFCE se necessário.
+O menu de diretório do painel salvo aponta para `/home/arthur`; ajuste-o nas preferências do painel para a sua pasta pessoal.
 
 ## 5. Configure o Kitty
 
@@ -122,6 +129,7 @@ fi
 ```
 
 O prompt mostra badges pill para diretório, Git e alterações Git, seguidos de `❯`. O `dircolors` deixa diretórios azuis, links ciano, executáveis verdes e erros vermelhos.
+Para a configuração completa do shell e suas dependências, consulte o [README principal](../../../README.md).
 
 Para listagens com ícones e diretórios primeiro, adicione ao `~/.zshrc`:
 
@@ -203,6 +211,33 @@ xfconf-query -c xfce4-keyboard-shortcuts \
 
 O primeiro comando abre o launcher; `Esc` o fecha. O segundo deve exibir `rofi -show drun`.
 
+### Atalhos do ambiente
+
+| Atalho | Ação |
+| --- | --- |
+| `Super+Enter` | Abrir Kitty |
+| `Super+Space` | Abrir Rofi |
+| `Super+B` | Abrir Chrome |
+| `Super+Q` | Fechar a aba atual |
+| `Super+Up` | Maximizar janela |
+| `Super+Left` / `Super+Right` | Mover janela entre monitores |
+| `Super+M` | Mostrar área de trabalho |
+
+Para restaurar os atalhos personalizados, execute na sessão XFCE:
+
+```bash
+install -Dm755 ~/dotfiles/xfce/.local/bin/fechar-aba ~/.local/bin/fechar-aba
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super>Return' -n -t string -s kitty
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super>b' -n -t string -s google-chrome
+xfconf-query -c xfce4-keyboard-shortcuts -p '/commands/custom/<Super>q' -n -t string -s "$HOME/.local/bin/fechar-aba"
+xfconf-query -c xfce4-keyboard-shortcuts -p '/xfwm4/custom/<Super>Up' -n -t string -s maximize_window_key
+xfconf-query -c xfce4-keyboard-shortcuts -p '/xfwm4/custom/<Super>Left' -n -t string -s move_window_to_monitor_left_key
+xfconf-query -c xfce4-keyboard-shortcuts -p '/xfwm4/custom/<Super>Right' -n -t string -s move_window_to_monitor_right_key
+xfconf-query -c xfce4-keyboard-shortcuts -p '/xfwm4/custom/<Super>m' -n -t string -s show_desktop_key
+```
+
+O Chrome deve estar instalado para `Super+B`. O script de `Super+Q` usa Python 3 e as bibliotecas X11 e XTest; no Kitty envia `Ctrl+Shift+Q` e nos demais aplicativos envia `Ctrl+W`.
+
 ## 9. Evite bloqueio e desligamento da tela
 
 Na sessão XFCE em X11, desative os tempos de DPMS ligados à tomada e remova o
@@ -233,11 +268,22 @@ xset -dpms
 Esses comandos do `xset` valem somente para a sessão gráfica atual; repita-os
 após cada login se não os adicionar aos aplicativos de inicialização do XFCE.
 
+Para reproduzir a inicialização automática desta máquina:
+
+```bash
+mkdir -p ~/.config/autostart
+cp ~/dotfiles/xfce/.config/autostart/disable-screen-power.desktop ~/.config/autostart/
+```
+
 Confira o resultado com `xfconf-query -c xfce4-power-manager -lv`,
 `xfconf-query -c xfce4-session -lv` e `xset q`. Em `xset q`, o campo
 `timeout` do protetor de tela deve ser `0` e o DPMS deve aparecer como
 `Disabled`; valores de DPMS em `0` por si só não desativam o protetor de tela.
 
-## 10. Finalize
+## 10. Redshift e Obsidian
+
+Siga o [guia do Redshift](../../../redshift/guia.md) para aplicar o filtro de 4200 K e iniciar com o XFCE. Para o Obsidian, consulte o [guia de aparência](../../../obsidian/guia.md).
+
+## 11. Finalize
 
 Escolha um wallpaper escuro com tons Nord e saia/entre na sessão. Verifique o compositor com `pgrep -a picom`; deve haver apenas um processo Picom.

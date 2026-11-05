@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Disable Screen Power Saving
+Exec=sh -c "xset s off; xset s 0 0; xset s noblank; xset -dpms"
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true	

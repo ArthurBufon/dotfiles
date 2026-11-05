@@ -15,6 +15,8 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 - Área de trabalho: sem ícones
 - Janelas: Picom com cantos de 12 px e sombras discretas
 - Launcher: Rofi com busca fuzzy, ícones e atalho `Super+Space`
+- Redshift: temperatura fixa de 4200 K
+- Obsidian: tema Nordic no cofre pessoal
 - Wallpaper: escuro e compatível com Nord; a imagem é uma escolha local e não é versionada
 
 ## Dependências
@@ -27,7 +29,9 @@ xfce4-pulseaudio-plugin
 papirus-icon-theme
 fonts-noto-core
 kitty
+zsh
 picom
+redshift
 starship
 rofi
 eza

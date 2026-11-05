@@ -1,6 +1,6 @@
 # Redshift
 
-Redshift reduz a temperatura de cor da tela para um tom mais quente. Esta configuração mantém um filtro leve de **4400K** o dia inteiro: as temperaturas de dia e noite são iguais e não há transição.
+Redshift reduz a temperatura de cor da tela para um tom mais quente. Esta configuração mantém **4200K** o dia inteiro: as temperaturas de dia e noite são iguais e não há transição.
 
 ## Instalação e configuração
 
@@ -26,4 +26,4 @@ redshift -m randr
 | `redshift -x` | Restaura as cores normais |
 | `pkill redshift` | Encerra o Redshift |
 
-Os valores `lat=0` e `lon=0` usam localização manual. Como `temp-day` e `temp-night` são iguais, o filtro permanece em 4400K enquanto o processo estiver ativo.
+Os valores `lat=0` e `lon=0` usam localização manual. Como `temp-day` e `temp-night` são iguais, o filtro permanece em 4200K enquanto o processo estiver ativo. Confira com `pgrep -a redshift` se apenas uma instância está em execução; evite iniciá-la manualmente quando o autostart já estiver ativo.
