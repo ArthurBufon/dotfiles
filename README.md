@@ -18,6 +18,7 @@
 
 ```text
 dotfiles/
+├── cursor/       perfil exportado do Cursor
 ├── debian/       guias de configuração do Debian e XFCE
 ├── fastfetch/    configuração de resumo do sistema e artes de anime
 ├── fonts/        arquivos das fontes JetBrains Mono
@@ -46,11 +47,14 @@ dotfiles/
 
 | Componente | O que cobre |
 | --- | --- |
+| [Cursor](cursor/arthur-nord.code-profile) | perfil com configurações, atalhos, extensões e estado do aplicativo |
 | [Rice Nord](debian/rice/nord/TUTORIAL.md) | configuração de desktop no Debian 13, XFCE e X11 |
 | [Blueman](debian/blueman/guia.md) | instalação do gerenciador Bluetooth |
 | [MPV](mpv/guia.md) | configuração e atalhos do player |
 | [Redshift](redshift/guia.md) | temperatura de cor e inicialização automática |
 | [Obsidian](obsidian/guia.md) | tema e aparência do cofre |
+
+Para importar o perfil do Cursor, abra a paleta de comandos, escolha **Preferences: Open Profiles (UI)** e use **Import Profile** para selecionar o arquivo. O perfil inclui dados locais, como caminhos de projetos e identificador de conta; revise-o antes de publicar o repositório.
 
 ### Arte do Fastfetch
 
