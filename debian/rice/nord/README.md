@@ -12,6 +12,7 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 - Shell: Zsh com badges pill Starship e eza com ícones
 - Topbar: três painéis alinhados, 36 px, `#2E3440`, encostados no topo; um painel transparente reserva espaço apenas no monitor principal
 - Painel: Whisker Menu, relógio central com dia da semana e data, área de notificação, áudio e energia
+- Calendário: popup próprio em Nord no lugar do calendário padrão do relógio
 - Área de trabalho: sem ícones
 - Janelas: Picom com cantos de 12 px e sombras discretas
 - Launcher: Rofi com busca fuzzy, ícones e atalho `Super+Space`
@@ -36,6 +37,8 @@ starship
 rofi
 eza
 git
+python3-gi
+gir1.2-gtk-3.0
 ```
 
 `starship.toml` é a configuração completa e específica deste rice Nord. O XFWM continua como gerenciador de janelas, mas o compositor nativo fica desativado: o Picom é o único compositor. Não há blur, Conky, dock, Polybar, animações ou CSS grande.

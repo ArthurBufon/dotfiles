@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Calendário em popup para o relógio do painel XFCE, com as cores do Nord.
+
+Clicar no relógio abre o popup; clicar de novo, apertar Esc ou clicar fora fecha.
+"""
+
+import calendar
+import datetime
+
+import gi
+
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gdk, Gtk  # noqa: E402
+
+MESES = [
+    "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+]
+# Índice igual ao de date.weekday(): segunda = 0, domingo = 6.
+DIAS_SEMANA = [
+    "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
+    "sexta-feira", "sábado", "domingo",
+]
+# A grade começa no domingo, como no calendário brasileiro.
+INICIAIS_SEMANA = ["D", "S", "T", "Q", "Q", "S", "S"]
+# Mesmo tamanho do painel do topo (xfce4-panel.xml → panel-1/size).
+ALTURA_PAINEL = 36
+DISTANCIA_DO_PAINEL = 6
+
+CSS = b"""
+window#calendario-popup { background-color: #2e3440; }
+window#calendario-popup.composto { background-color: transparent; }
+
+.cartao {
+    background-color: #2e3440;
+    border: 1px solid #434c5e;
+    padding: 18px;
+}
+.composto .cartao { border-radius: 14px; }
+
+.dia-da-semana { color: #88c0d0; font-weight: 600; }
+.data-grande { color: #eceff4; font-size: 24px; font-weight: 700; }
+.titulo-mes { color: #eceff4; font-weight: 600; }
+.inicial-semana { color: #4c566a; font-size: 11px; font-weight: 700; }
+
+.cartao button {
+    background-image: none;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    color: #d8dee9;
+    border-radius: 10px;
+    min-width: 36px;
+    min-height: 34px;
+    padding: 0;
+}
+.cartao button:hover { background-color: #3b4252; }
+.cartao button.navegacao { color: #88c0d0; min-width: 30px; min-height: 30px; }
+.cartao button.fim-de-semana { color: #81a1c1; }
+.cartao button.fora-do-mes { color: #4c566a; }
+.cartao button.selecionado { box-shadow: inset 0 0 0 2px #88c0d0; }
+.cartao button.hoje { background-color: #88c0d0; color: #2e3440; font-weight: 700; }
+.cartao button.hoje:hover { background-color: #8fbcbb; }
+.cartao button.botao-hoje { color: #88c0d0; font-weight: 600; padding: 0 12px; }
+"""
+
+
+class JanelaCalendario(Gtk.ApplicationWindow):
+    def __init__(self, aplicacao):
+        super().__init__(application=aplicacao)
+        self.set_name("calendario-popup")
+        self.set_decorated(False)
+        self.set_resizable(False)
+        self.set_skip_taskbar_hint(True)
+        self.set_skip_pager_hint(True)
+        self.set_keep_above(True)
+        self.set_type_hint(Gdk.WindowTypeHint.DIALOG)
+        self.aplicar_transparencia()
+
+        self.hoje = datetime.date.today()
+        self.selecionado = self.hoje
+        self.ano = self.hoje.year
+        self.mes = self.hoje.month
+
+        self.rotulo_dia_semana = Gtk.Label(xalign=0)
+        self.rotulo_dia_semana.get_style_context().add_class("dia-da-semana")
+        self.rotulo_data = Gtk.Label(xalign=0)
+        self.rotulo_data.get_style_context().add_class("data-grande")
+        self.rotulo_mes = Gtk.Label(xalign=0, hexpand=True)
+        self.rotulo_mes.get_style_context().add_class("titulo-mes")
+        self.grade = Gtk.Grid(row_spacing=2, column_spacing=2)
+
+        cartao = self.montar_cartao()
+        cartao.show_all()
+        self.add(cartao)
+
+        self.connect("key-press-event", self.ao_apertar_tecla)
+        self.connect("focus-out-event", lambda *_: self.destroy())
+        self.connect("scroll-event", self.ao_rolar)
+        self.add_events(Gdk.EventMask.SCROLL_MASK)
+
+        self.atualizar()
+
+    def aplicar_transparencia(self):
+        # Sem compositor, a transparência vira preto; aí a janela fica reta.
+        tela = self.get_screen()
+        visual = tela.get_rgba_visual()
+        if tela.is_composited() and visual is not None:
+            self.set_visual(visual)
+            self.get_style_context().add_class("composto")
+
+    def montar_cartao(self):
+        botao_anterior = Gtk.Button.new_from_icon_name("pan-start-symbolic", Gtk.IconSize.BUTTON)
+        botao_anterior.get_style_context().add_class("navegacao")
+        botao_anterior.connect("clicked", lambda _: self.mudar_mes(-1))
+
+        botao_seguinte = Gtk.Button.new_from_icon_name("pan-end-symbolic", Gtk.IconSize.BUTTON)
+        botao_seguinte.get_style_context().add_class("navegacao")
+        botao_seguinte.connect("clicked", lambda _: self.mudar_mes(1))
+
+        navegacao = Gtk.Box(spacing=4)
+        navegacao.pack_start(self.rotulo_mes, True, True, 0)
+        navegacao.pack_start(botao_anterior, False, False, 0)
+        navegacao.pack_start(botao_seguinte, False, False, 0)
+
+        botao_hoje = Gtk.Button(label="Hoje", halign=Gtk.Align.END)
+        botao_hoje.get_style_context().add_class("botao-hoje")
+        botao_hoje.connect("clicked", lambda _: self.selecionar(self.hoje))
+
+        separador = Gtk.Separator(margin_top=10, margin_bottom=8)
+
+        cartao = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        cartao.get_style_context().add_class("cartao")
+        cartao.pack_start(self.rotulo_dia_semana, False, False, 0)
+        cartao.pack_start(self.rotulo_data, False, False, 0)
+        cartao.pack_start(separador, False, False, 0)
+        cartao.pack_start(navegacao, False, False, 0)
+        cartao.pack_start(self.grade, False, False, 4)
+        cartao.pack_start(botao_hoje, False, False, 0)
+        return cartao
+
+    def atualizar(self):
+        indice_dia_semana = self.selecionado.weekday()
+        dia_semana = DIAS_SEMANA[indice_dia_semana].capitalize()
+        nome_mes_selecionado = MESES[self.selecionado.month - 1]
+        nome_mes_visivel = MESES[self.mes - 1].capitalize()
+        texto_data = f"{self.selecionado.day} de {nome_mes_selecionado}"
+        texto_mes = f"{nome_mes_visivel} {self.ano}"
+
+        self.rotulo_dia_semana.set_text(dia_semana)
+        self.rotulo_data.set_text(texto_data)
+        self.rotulo_mes.set_text(texto_mes)
+
+        for filho in self.grade.get_children():
+            filho.destroy()
+
+        for coluna, inicial in enumerate(INICIAIS_SEMANA):
+            rotulo = Gtk.Label(label=inicial)
+            rotulo.get_style_context().add_class("inicial-semana")
+            self.grade.attach(rotulo, coluna, 0, 1, 1)
+
+        calendario_domingo = calendar.Calendar(firstweekday=calendar.SUNDAY)
+        semanas = calendario_domingo.monthdatescalendar(self.ano, self.mes)
+        for linha, semana in enumerate(semanas, start=1):
+            for coluna, data in enumerate(semana):
+                botao = self.montar_botao_dia(data, coluna)
+                self.grade.attach(botao, coluna, linha, 1, 1)
+
+        self.grade.show_all()
+
+    def montar_botao_dia(self, data, coluna):
+        numero_dia = str(data.day)
+        botao = Gtk.Button(label=numero_dia)
+        botao.connect("clicked", lambda _: self.selecionar(data))
+
+        estilo = botao.get_style_context()
+        if data.month != self.mes:
+            estilo.add_class("fora-do-mes")
+        elif coluna in (0, 6):
+            estilo.add_class("fim-de-semana")
+        if data == self.selecionado:
+            estilo.add_class("selecionado")
+        if data == self.hoje:
+            estilo.add_class("hoje")
+        return botao
+
+    def selecionar(self, data):
+        self.selecionado = data
+        self.ano = data.year
+        self.mes = data.month
+        self.atualizar()
+
+    def mudar_mes(self, passo):
+        indice_mes = self.ano * 12 + self.mes - 1 + passo
+        self.ano, indice_no_ano = divmod(indice_mes, 12)
+        self.mes = indice_no_ano + 1
+        self.atualizar()
+
+    def ao_rolar(self, _janela, evento):
+        if evento.direction == Gdk.ScrollDirection.UP:
+            self.mudar_mes(-1)
+        elif evento.direction == Gdk.ScrollDirection.DOWN:
+            self.mudar_mes(1)
+
+    def ao_apertar_tecla(self, _janela, evento):
+        if evento.keyval == Gdk.KEY_Escape:
+            self.destroy()
+
+    def posicionar_perto_do_mouse(self):
+        """Centraliza o popup embaixo do clique, sem sair do monitor."""
+        tela = Gdk.Display.get_default()
+        ponteiro = tela.get_default_seat().get_pointer()
+        _, x_mouse, y_mouse = ponteiro.get_position()
+        monitor = tela.get_monitor_at_point(x_mouse, y_mouse)
+        area = monitor.get_geometry()
+        _, tamanho = self.get_preferred_size()
+
+        x_centralizado = x_mouse - tamanho.width // 2
+        x_maximo = area.x + area.width - tamanho.width - DISTANCIA_DO_PAINEL
+        x_minimo = area.x + DISTANCIA_DO_PAINEL
+        x_dentro_da_tela = min(x_centralizado, x_maximo)
+        x = max(x_minimo, x_dentro_da_tela)
+        y = area.y + ALTURA_PAINEL + DISTANCIA_DO_PAINEL
+        self.move(x, y)
+
+
+class AplicacaoCalendario(Gtk.Application):
+    def __init__(self):
+        # Um id único faz o segundo clique chegar à instância aberta, que então fecha.
+        super().__init__(application_id="local.dotfiles.CalendarioPopup")
+        self.janela = None
+
+    def do_startup(self):
+        Gtk.Application.do_startup(self)
+        estilo = Gtk.CssProvider()
+        estilo.load_from_data(CSS)
+        tela = Gdk.Screen.get_default()
+        Gtk.StyleContext.add_provider_for_screen(
+            tela, estilo, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
+
+    def do_activate(self):
+        if self.janela is not None:
+            self.janela.destroy()
+            return
+
+        self.janela = JanelaCalendario(self)
+        self.janela.connect("destroy", self.ao_fechar_janela)
+        self.janela.posicionar_perto_do_mouse()
+        self.janela.show()
+        self.janela.present()
+
+    def ao_fechar_janela(self, _janela):
+        self.janela = None
+
+
+if __name__ == "__main__":
+    aplicacao = AplicacaoCalendario()
+    aplicacao.run(None)

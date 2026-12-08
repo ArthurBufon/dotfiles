@@ -20,7 +20,9 @@ sudo apt install -y \
   starship \
   rofi \
   eza \
-  git
+  git \
+  python3-gi \
+  gir1.2-gtk-3.0
 ```
 
 ## 2. Salve a configuração atual
@@ -90,6 +92,25 @@ xfconf-query -c xfwm4 -p /general/margin_top -n -t int -s 0
 
 Assim, as janelas podem ocupar toda a altura do segundo monitor. Ajuste a posição dos painéis nas preferências do XFCE se necessário.
 O menu de diretório do painel salvo aponta para `/home/arthur`; ajuste-o nas preferências do painel para a sua pasta pessoal.
+
+### Troque o calendário do relógio
+
+O [calendário em popup](calendario-popup) substitui o calendário padrão que abre ao clicar no relógio. Ele mostra a data em destaque e o mês em uma grade que começa no domingo. O dia de hoje fica preenchido em azul e os fins de semana em azul claro. As setas ou a rodinha do mouse trocam de mês, e o botão **Hoje** volta para o dia atual. Clicar no relógio de novo, apertar `Esc` ou clicar fora fecha o popup.
+
+O script usa Python com GTK 3 (`python3-gi` e `gir1.2-gtk-3.0`). Instale-o e ligue-o ao clique do relógio:
+
+```bash
+install -Dm755 ~/dotfiles/debian/rice/nord/calendario-popup ~/.local/bin/calendario-popup
+xfconf-query -c xfce4-panel -p /plugins/plugin-8/command -n -t string -s "$HOME/.local/bin/calendario-popup"
+```
+
+O painel salvo já traz esse comando, apontando para `/home/arthur/.local/bin/calendario-popup`. Em outra pasta pessoal, rode o `xfconf-query` acima. O popup abre 36 px abaixo do topo da tela, a altura da topbar; se mudar o tamanho do painel, ajuste `ALTURA_PAINEL` no script. Se o relógio ainda abrir o calendário antigo, reinicie o painel com `xfce4-panel -r`.
+
+Para voltar ao calendário padrão:
+
+```bash
+xfconf-query -c xfce4-panel -p /plugins/plugin-8/command -r
+```
 
 ## 5. Configure o Kitty
 

@@ -147,6 +147,7 @@
       <property name="format" type="string" value="%A, %H:%M · %d/%m/%Y"/>
       <property name="digital-layout" type="uint" value="3"/>
       <property name="digital-time-format" type="string" value="%A, %H:%M · %d/%m/%Y"/>
+      <property name="command" type="string" value="/home/arthur/.local/bin/calendario-popup"/>
     </property>
     <property name="plugin-9" type="string" value="separator">
       <property name="style" type="uint" value="0"/>
