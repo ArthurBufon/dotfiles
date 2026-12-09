@@ -12,6 +12,7 @@ sudo apt install -y \
   xfce4-pulseaudio-plugin \
   papirus-icon-theme \
   fonts-noto-core \
+  fonts-noto-cjk \
   kitty \
   zsh \
   picom \
@@ -72,7 +73,7 @@ xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
 
 ### Restaure a topbar
 
-A topbar salva tem 36 px no monitor principal e cantos de baixo arredondados. O painel 1 ocupa a largura toda e contém o relógio, no centro, e a setinha da direita, que abre o dropdown da bandeja. Não ponha esses itens em painéis transparentes por cima dele: o XFCE não garante qual painel fica por cima, e às vezes o fundo cobre os outros. A margem esquerda do relógio no `gtk.css` compensa a largura da setinha, para ele ficar no centro da tela. O arredondamento vem do `gtk.css` e vale para todos os painéis; por isso o fundo vem de um painel só, já que com vários os cantos apareceriam também nas emendas. Um segundo painel transparente, com 42 px, reserva espaço para a barra somente no monitor principal; os 6 px a mais deixam uma folga entre a topbar e as janelas. O estilo usa a paleta Nord. A configuração salva corresponde a dois monitores de 1920 × 1080, com o principal à direita; ajuste a posição dos painéis se sua disposição for diferente.
+A topbar salva tem 36 px no monitor principal e cantos de baixo arredondados. O painel 1 ocupa a largura toda e contém o relógio, no centro, e a setinha da direita, que abre o dropdown da bandeja. Não ponha esses itens em painéis transparentes por cima dele: o XFCE não garante qual painel fica por cima, e às vezes o fundo cobre os outros. A margem esquerda do relógio no `gtk.css` compensa a largura da setinha, para ele ficar no centro da tela. O arredondamento vem do `gtk.css` e vale para todos os painéis; por isso o fundo vem de um painel só, já que com vários os cantos apareceriam também nas emendas. Um segundo painel transparente, com 42 px, reserva espaço para a barra somente no monitor principal; os 6 px a mais deixam uma folga entre a topbar e as janelas. O estilo usa a paleta Nord, com o fundo `#2E3440` em 88% de opacidade, o mesmo valor das barras de título no Picom. A configuração salva corresponde a dois monitores de 1920 × 1080, com o principal à direita; ajuste a posição dos painéis se sua disposição for diferente.
 
 Para restaurar o painel sem que o XFCE sobrescreva o arquivo em cache, encerre a sessão gráfica e entre em um terminal TTY. Substitua `~/dotfiles` pelo caminho do clone, se necessário:
 
@@ -97,7 +98,7 @@ O menu de diretório do painel salvo aponta para `/home/arthur`; ajuste-o nas pr
 
 A [setinha](bandeja-dropdown) no canto direito da topbar abre e fecha um dropdown em duas seções: em cima o sistema (som, bateria, Bluetooth, rede e idioma) e embaixo os apps abertos, em blocos. Clique na seta de novo para fechar.
 
-O dropdown é um quinto painel do XFCE em modo vertical, com 4 colunas de 64 px (256 × 205 px). A área de notificação mostra primeiro os ícones clássicos (rede, idioma, Bluetooth) e depois os dos apps, e é essa ordem que separa as seções. Fechado, o painel fica na horizontal e no modo "esconder sempre", para que a faixa de 3 px que o XFCE deixa à mostra fique dentro da topbar. O script só alterna modo, posição e o ícone da seta. O `gtk.css` zera o atraso do XFCE para esconder painéis (sem isso o fechamento leva cerca de 1,4 s) e desliga a abertura ao passar o mouse pela faixa.
+O dropdown é um quinto painel do XFCE em modo vertical, com 4 colunas de 64 px (256 × 205 px). A área de notificação mostra primeiro os ícones clássicos (rede, idioma, Bluetooth) e depois os dos apps, e é essa ordem que separa as seções. Fechado, o painel fica na horizontal e no modo "esconder sempre", para que a faixa de 3 px que o XFCE deixa à mostra fique dentro da topbar. Como a topbar é translúcida, uma regra do Picom deixa essa faixa invisível. O script só alterna modo, posição e o ícone da seta. O `gtk.css` zera o atraso do XFCE para esconder painéis (sem isso o fechamento leva cerca de 1,4 s) e desliga a abertura ao passar o mouse pela faixa.
 
 O [script](bandeja-dropdown) usa Python, `xfconf-query` e `xwininfo` (pacote `x11-utils`):
 
@@ -136,6 +137,17 @@ Para voltar ao calendário padrão:
 ```bash
 xfconf-query -c xfce4-panel -p /plugins/plugin-8/command -r
 ```
+
+### Enfeites do relógio
+
+O relógio tem `◢◤` à esquerda e `ネオン` ("neon" em katakana) à direita, separados da hora por dois espaços largos (em space). Os enfeites usam a JetBrainsMono Nerd Font, e o `ネオン` depende do `fonts-noto-cjk`. A hora e a data têm a Noto Sans fixa no formato, porque sem isso elas aparecem na fonte dos enfeites. O painel salvo já traz esse formato. Para aplicá-lo à mão:
+
+```bash
+ESPACO=$'  '
+xfconf-query -c xfce4-panel -p /plugins/plugin-8/digital-time-format -s "<span font=\"JetBrainsMono NF 10\">◢◤</span>${ESPACO}<span font=\"Noto Sans 10\"><b>%H:%M</b> - %d/%m/%Y</span>${ESPACO}<span font=\"JetBrainsMono NF 10\">ネオン</span>"
+```
+
+O relógio só redesenha quando o minuto vira. Todo `%` do formato é lido como código de data, então não use `%` dentro das tags: um `alpha="50%"`, por exemplo, trava o relógio. Use o valor numérico, como `alpha="32768"`.
 
 ## 5. Configure o Kitty
 
@@ -197,6 +209,7 @@ Crie `~/.config/picom/picom.conf`:
 ```conf
 backend = "xrender";
 corner-radius = 12;
+frame-opacity = 0.88;
 
 shadow = true;
 shadow-radius = 10;
@@ -208,10 +221,14 @@ rules = (
   { match = "window_type = 'dock'"; corner-radius = 0; shadow = false; },
   # Dropdown da bandeja: o único painel mais alto que a topbar (36 px)
   { match = "window_type = 'dock' && height > 40"; corner-radius = 12; shadow = true; },
+  # Faixa de 3 px que o XFCE deixa do dropdown fechado, dentro da topbar translúcida
+  { match = "window_type = 'dock' && height < 10"; opacity = 0; },
   { match = "window_type = 'desktop'"; corner-radius = 0; shadow = false; },
   { match = "fullscreen"; corner-radius = 0; shadow = false; },
 );
 ```
+
+O `frame-opacity` deixa as barras de título com 88% de opacidade, o mesmo valor do fundo da topbar. Ele só vale para barras desenhadas pelo XFWM: apps que desenham a própria barra não mudam. No Chrome, ative **Usar barra de título e bordas do sistema** em `chrome://settings/appearance` para a transparência valer também nele. Use o `frame-opacity` do Picom, e não a opção de opacidade das decorações do XFWM: ela depende do compositor nativo, que fica desativado.
 
 Desative o compositor nativo e inicie o Picom:
 

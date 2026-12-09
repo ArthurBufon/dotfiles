@@ -10,12 +10,12 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 - Fonte do terminal: JetBrainsMono Nerd Font 10
 - Terminal: Kitty com paleta Nord e transparência de 92%
 - Shell: Zsh com badges pill Starship e eza com ícones
-- Topbar: 36 px, `#2E3440`, encostada no topo e com os cantos de baixo arredondados; relógio e seta ficam dentro do próprio painel da topbar; um painel transparente reserva espaço apenas no monitor principal
-- Painel: relógio central no formato `HH:MM - dd/mm/aaaa`, com a hora em negrito e uma setinha à direita
+- Topbar: 36 px, `#2E3440` com 88% de opacidade, encostada no topo e com os cantos de baixo arredondados; relógio e seta ficam dentro do próprio painel da topbar; um painel transparente reserva espaço apenas no monitor principal
+- Painel: relógio central no formato `◢◤  HH:MM - dd/mm/aaaa  ネオン`, com a hora em negrito e uma setinha à direita
 - Bandeja: dropdown aberto pela setinha, com as seções **Sistema** (som, bateria, Bluetooth, rede, idioma) e **Apps** (apps abertos)
 - Calendário: popup próprio em Nord no lugar do calendário padrão do relógio
 - Área de trabalho: sem ícones
-- Janelas: Picom com cantos de 12 px e sombras discretas, também no dropdown da bandeja
+- Janelas: Picom com cantos de 12 px, sombras discretas, também no dropdown da bandeja, e barras de título com 88% de opacidade; o Chrome usa a barra de título do sistema para seguir essa transparência
 - Launcher: Rofi com busca fuzzy, ícones e atalho `Super+Space`
 - Redshift: temperatura fixa de 4200 K
 - Obsidian: tema Nordic no cofre pessoal
@@ -29,6 +29,7 @@ xfce4-power-manager-plugins
 xfce4-pulseaudio-plugin
 papirus-icon-theme
 fonts-noto-core
+fonts-noto-cjk
 kitty
 zsh
 picom

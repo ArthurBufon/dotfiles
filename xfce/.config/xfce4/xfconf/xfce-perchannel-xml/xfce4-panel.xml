@@ -65,7 +65,7 @@
         <value type="double" value="0.180392"/>
         <value type="double" value="0.20392199999999999"/>
         <value type="double" value="0.25097999999999998"/>
-        <value type="double" value="1"/>
+        <value type="double" value="0.88"/>
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="3"/>
@@ -125,7 +125,7 @@
     <property name="plugin-8" type="string" value="clock">
       <property name="mode" type="int" value="2"/>
       <property name="digital-layout" type="uint" value="3"/>
-      <property name="digital-time-format" type="string" value="&lt;b&gt;%H:%M&lt;/b&gt; - %d/%m/%Y"/>
+      <property name="digital-time-format" type="string" value="&lt;span font=&quot;JetBrainsMono NF 10&quot;&gt;◢◤&lt;/span&gt;  &lt;span font=&quot;Noto Sans 10&quot;&gt;&lt;b&gt;%H:%M&lt;/b&gt; - %d/%m/%Y&lt;/span&gt;  &lt;span font=&quot;JetBrainsMono NF 10&quot;&gt;ネオン&lt;/span&gt;"/>
       <property name="tooltip-format" type="string" value="%A, %-d %B %Y"/>
       <property name="command" type="string" value="/home/arthur/.local/bin/calendario-popup"/>
     </property>
