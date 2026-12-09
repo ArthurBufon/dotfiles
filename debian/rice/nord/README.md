@@ -10,11 +10,12 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 - Fonte do terminal: JetBrainsMono Nerd Font 10
 - Terminal: Kitty com paleta Nord e transparência de 92%
 - Shell: Zsh com badges pill Starship e eza com ícones
-- Topbar: três painéis alinhados, 36 px, `#2E3440`, encostados no topo; um painel transparente reserva espaço apenas no monitor principal
-- Painel: Whisker Menu, relógio central com dia da semana e data, área de notificação, áudio e energia
+- Topbar: 36 px, `#2E3440`, encostada no topo e com os cantos de baixo arredondados; relógio e seta ficam em painéis transparentes por cima; um painel transparente reserva espaço apenas no monitor principal
+- Painel: relógio central no formato `HH:MM - dd/mm/aaaa`, com a hora em negrito e uma setinha à direita
+- Bandeja: dropdown aberto pela setinha, com as seções **Sistema** (som, bateria, Bluetooth, rede, idioma) e **Apps** (apps abertos)
 - Calendário: popup próprio em Nord no lugar do calendário padrão do relógio
 - Área de trabalho: sem ícones
-- Janelas: Picom com cantos de 12 px e sombras discretas
+- Janelas: Picom com cantos de 12 px e sombras discretas, também no dropdown da bandeja
 - Launcher: Rofi com busca fuzzy, ícones e atalho `Super+Space`
 - Redshift: temperatura fixa de 4200 K
 - Obsidian: tema Nordic no cofre pessoal
@@ -24,7 +25,6 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 
 ```text
 xfce4
-xfce4-whiskermenu-plugin
 xfce4-power-manager-plugins
 xfce4-pulseaudio-plugin
 papirus-icon-theme
@@ -38,6 +38,7 @@ rofi
 eza
 git
 python3-gi
+x11-utils
 gir1.2-gtk-3.0
 ```
 

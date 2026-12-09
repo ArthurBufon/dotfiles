@@ -1,7 +1,13 @@
 /* Topbar baseada no rice Nordic de json1c: https://pastebin.com/N4VFdRB3 */
+/* Cantos de baixo arredondados. A topbar visível é só o painel 1, com a largura toda;
+   relógio (painel 3) e seta (painel 4) ficam transparentes por cima dele. */
 #XfcePanelWindow {
   border: none;
-  border-radius: 0;
+  border-radius: 0 0 12px 12px;
+  /* Só o dropdown da bandeja usa "esconder sempre": ele some na hora ao fechar
+     e não abre ao passar o mouse pela faixa escondida na topbar. */
+  -XfcePanelWindow-popdown-delay: 0;
+  -XfcePanelWindow-popup-delay: 900000;
 }
 
 #clock-button {
@@ -47,6 +53,53 @@
   border-radius: 6px;
 }
 
-#whiskermenu-button {
-  color: #88c0d0;
+/* Setinha que abre o dropdown da bandeja */
+#launcher-23 button {
+  color: #d8dee9;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 4px 8px 4px 0;
+  padding: 0 8px;
+  border-radius: 14px;
 }
+
+#launcher-23 button:hover {
+  background-color: #3b4252;
+}
+
+/* Dropdown da bandeja (painel 5, vertical).
+   Em cima o sistema: som, bateria, Bluetooth, rede e idioma.
+   Embaixo os apps abertos, em blocos. */
+#pulseaudio-button,
+#power-manager-plugin-7 > * > * {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 10px;
+  /* O espaço de cima é do rótulo "Sistema", desenhado no fundo do painel. */
+  margin: 24px 4px 0;
+}
+
+#pulseaudio-button:hover,
+#power-manager-plugin-7 > * > *:hover {
+  background-color: #3b4252;
+}
+
+#systray-6 > * {
+  background: transparent;
+  border: 0;
+  padding: 0 0 6px;
+}
+
+#systray-6 #sn-button {
+  background-color: #3b4252;
+  border-radius: 10px;
+  /* O espaço de cima é do rótulo "Apps", desenhado no fundo do painel. */
+  margin: 24px 8px 0;
+}
+
+#systray-6 #sn-button:hover {
+  background-color: #434c5e;
+}
+

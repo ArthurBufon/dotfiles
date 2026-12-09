@@ -8,7 +8,6 @@ Este guia reproduz o rice documentado aqui. Ele presume uma sessão XFCE em X11 
 sudo apt update
 sudo apt install -y \
   xfce4 \
-  xfce4-whiskermenu-plugin \
   xfce4-power-manager-plugins \
   xfce4-pulseaudio-plugin \
   papirus-icon-theme \
@@ -22,6 +21,7 @@ sudo apt install -y \
   eza \
   git \
   python3-gi \
+  x11-utils \
   gir1.2-gtk-3.0
 ```
 
@@ -72,7 +72,7 @@ xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
 
 ### Restaure a topbar
 
-A topbar salva usa três painéis alinhados de 36 px no monitor principal, com Whisker Menu, relógio central, bandeja, áudio e energia. Um quarto painel transparente reserva espaço para a barra somente no monitor principal. O estilo usa a paleta Nord. A configuração salva corresponde a dois monitores de 1920 × 1080, com o principal à direita; ajuste a posição dos painéis se sua disposição for diferente.
+A topbar salva tem 36 px no monitor principal e cantos de baixo arredondados. O painel 1 desenha o fundo da largura toda; o relógio, no centro, e a setinha da direita, que abre o dropdown da bandeja, ficam em painéis transparentes por cima dele. O arredondamento vem do `gtk.css` e vale para todos os painéis; por isso o fundo vem de um painel só, já que com vários os cantos apareceriam também nas emendas. Um quarto painel transparente reserva espaço para a barra somente no monitor principal. O estilo usa a paleta Nord. A configuração salva corresponde a dois monitores de 1920 × 1080, com o principal à direita; ajuste a posição dos painéis se sua disposição for diferente.
 
 Para restaurar o painel sem que o XFCE sobrescreva o arquivo em cache, encerre a sessão gráfica e entre em um terminal TTY. Substitua `~/dotfiles` pelo caminho do clone, se necessário:
 
@@ -92,6 +92,31 @@ xfconf-query -c xfwm4 -p /general/margin_top -n -t int -s 0
 
 Assim, as janelas podem ocupar toda a altura do segundo monitor. Ajuste a posição dos painéis nas preferências do XFCE se necessário.
 O menu de diretório do painel salvo aponta para `/home/arthur`; ajuste-o nas preferências do painel para a sua pasta pessoal.
+
+### Ative o dropdown da bandeja
+
+A [setinha](bandeja-dropdown) no canto direito da topbar abre e fecha um dropdown em duas seções: em cima o sistema (som, bateria, Bluetooth, rede e idioma) e embaixo os apps abertos, em blocos. Clique na seta de novo para fechar.
+
+O dropdown é um quinto painel do XFCE em modo vertical, com 4 colunas de 64 px (256 × 205 px). A área de notificação mostra primeiro os ícones clássicos (rede, idioma, Bluetooth) e depois os dos apps, e é essa ordem que separa as seções. Fechado, o painel fica na horizontal e no modo "esconder sempre", para que a faixa de 3 px que o XFCE deixa à mostra fique dentro da topbar. O script só alterna modo, posição e o ícone da seta. O `gtk.css` zera o atraso do XFCE para esconder painéis (sem isso o fechamento leva cerca de 1,4 s) e desliga a abertura ao passar o mouse pela faixa.
+
+O [script](bandeja-dropdown) usa Python, `xfconf-query` e `xwininfo` (pacote `x11-utils`):
+
+```bash
+install -Dm755 ~/dotfiles/debian/rice/nord/bandeja-dropdown ~/.local/bin/bandeja-dropdown
+install -Dm644 ~/dotfiles/debian/rice/nord/bandeja-fundo.svg ~/.local/share/bandeja-dropdown/fundo.svg
+```
+
+Os rótulos **Sistema** e **Apps** e a linha entre as seções fazem parte da [imagem de fundo](bandeja-fundo.svg) do painel, porque a área de notificação não aceita outros itens no meio dela. O `gtk.css` abre o espaço dos rótulos com a margem de cima do som, da bateria e dos apps; se mudar essas margens ou o tamanho do painel, ajuste as posições no SVG.
+
+O Blueman precisa usar o ícone clássico para ficar na seção do sistema:
+
+```bash
+gsettings set org.blueman.general plugin-list "['!StatusNotifierItem']"
+```
+
+Reinicie o `blueman-applet` (ou a sessão) depois do comando. Um app novo que também use o ícone clássico aparece na seção do sistema.
+
+O lançador salvo em `launcher-23` aponta para `/home/arthur/.local/bin/bandeja-dropdown` e o fundo do painel 5 para `/home/arthur/.local/share/bandeja-dropdown/fundo.svg`; em outra pasta pessoal, ajuste a linha `Exec` em `~/.config/xfce4/panel/launcher-23/bandeja-dropdown.desktop` e rode `xfconf-query -c xfce4-panel -p /panels/panel-5/background-image -s "$HOME/.local/share/bandeja-dropdown/fundo.svg"`. As posições do dropdown (`POSICAO_ABERTO` e `POSICAO_FECHADO`) seguem a mesma disposição de monitores da topbar; ajuste-as no script se ela for diferente.
 
 ### Troque o calendário do relógio
 
@@ -181,6 +206,8 @@ shadow-offset-y = -5;
 
 rules = (
   { match = "window_type = 'dock'"; corner-radius = 0; shadow = false; },
+  # Dropdown da bandeja: o único painel mais alto que a topbar (36 px)
+  { match = "window_type = 'dock' && height > 40"; corner-radius = 12; shadow = true; },
   { match = "window_type = 'desktop'"; corner-radius = 0; shadow = false; },
   { match = "fullscreen"; corner-radius = 0; shadow = false; },
 );

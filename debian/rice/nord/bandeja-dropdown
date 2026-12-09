@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Abre e fecha o dropdown da bandeja pela setinha da topbar.
+
+O dropdown é o painel 5 do XFCE, na vertical: em cima o sistema (som, bateria,
+Bluetooth, rede, idioma) e embaixo os apps abertos. Fechado, ele fica na horizontal
+e no modo "esconder sempre": o XFCE tira o painel da tela e deixa só uma faixa
+de 3 px, que assim fica escondida dentro da topbar.
+"""
+
+import fcntl
+import os
+import subprocess
+import time
+from pathlib import Path
+
+PAINEL = "/panels/panel-5"
+SETINHA = Path.home() / ".config/xfce4/panel/launcher-23/bandeja-dropdown.desktop"
+TRAVA = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "bandeja-dropdown.lock"
+# Centro do painel aberto, logo abaixo da seta: 256 px de largura (4 colunas de 64),
+# 205 px de altura (19% de 1080), 6 px abaixo da topbar e 6 px antes da borda direita.
+POSICAO_ABERTO = "p=0;x=3706;y=145"
+# Centro do painel fechado: na parte vazia da topbar, longe do relógio e da seta.
+POSICAO_FECHADO = "p=0;x=3300;y=18"
+HORIZONTAL = 0
+VERTICAL = 2
+NUNCA_ESCONDER = 0
+SEMPRE_ESCONDER = 2
+
+
+def ler(propriedade):
+    comando = ["xfconf-query", "-c", "xfce4-panel", "-p", f"{PAINEL}/{propriedade}"]
+    resultado = subprocess.run(comando, capture_output=True, text=True, check=True)
+    return resultado.stdout.strip()
+
+
+def gravar(propriedade, valor):
+    comando = ["xfconf-query", "-c", "xfce4-panel", "-p", f"{PAINEL}/{propriedade}", "-s", str(valor)]
+    subprocess.run(comando, check=True)
+
+
+def trocar_icone_da_seta(icone):
+    linhas = SETINHA.read_text().splitlines()
+    linhas_novas = [f"Icon={icone}" if linha.startswith("Icon=") else linha for linha in linhas]
+    SETINHA.write_text("\n".join(linhas_novas) + "\n")
+
+
+def painel_esta_escondido():
+    # O XFCE guarda o painel escondido em -9999,-9999.
+    arvore = subprocess.run(["xwininfo", "-root", "-tree"], capture_output=True, text=True).stdout
+    return any('"xfce4-panel"' in linha and "+-9999+-9999" in linha for linha in arvore.splitlines())
+
+
+def esperar_painel_sumir(segundos):
+    limite = time.monotonic() + segundos
+    while time.monotonic() < limite:
+        if painel_esta_escondido():
+            return True
+        time.sleep(0.02)
+    return False
+
+
+def abrir():
+    gravar("position", POSICAO_ABERTO)
+    gravar("mode", VERTICAL)
+    gravar("autohide-behavior", NUNCA_ESCONDER)
+    trocar_icone_da_seta("pan-up-symbolic")
+
+
+def fechar():
+    gravar("autohide-behavior", SEMPRE_ESCONDER)
+    # O gtk.css zera o atraso do XFCE para esconder; normalmente some em ~40 ms.
+    sumiu = esperar_painel_sumir(1)
+    if not sumiu:
+        # Melhor continuar aberto do que mudar o painel de lugar ainda visível.
+        gravar("autohide-behavior", NUNCA_ESCONDER)
+        return
+
+    gravar("mode", HORIZONTAL)
+    gravar("position", POSICAO_FECHADO)
+    trocar_icone_da_seta("pan-down-symbolic")
+
+
+def main():
+    with open(TRAVA, "w") as trava:
+        try:
+            fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            # Clique repetido enquanto o anterior ainda abre ou fecha: ignora.
+            return
+
+        if ler("autohide-behavior") == str(SEMPRE_ESCONDER):
+            abrir()
+        else:
+            fechar()
+
+
+if __name__ == "__main__":
+    main()

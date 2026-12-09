@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bandeja
+Comment=Mostrar ou esconder rede, idioma, som e bateria
+Exec=/home/arthur/.local/bin/bandeja-dropdown
+Icon=pan-down-symbolic
+Terminal=false
+StartupNotify=false

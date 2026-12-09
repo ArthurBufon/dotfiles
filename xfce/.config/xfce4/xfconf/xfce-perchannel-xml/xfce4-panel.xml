@@ -7,6 +7,7 @@
     <value type="int" value="1"/>
     <value type="int" value="3"/>
     <value type="int" value="4"/>
+    <value type="int" value="5"/>
     <property name="dark-mode" type="bool" value="true"/>
     <property name="panel-2" type="empty">
       <property name="autohide-behavior" type="uint" value="1"/>
@@ -40,10 +41,10 @@
         <value type="int" value="21"/>
       </property>
       <property name="background-rgba" type="array">
-        <value type="double" value="0.180392"/>
-        <value type="double" value="0.20392199999999999"/>
-        <value type="double" value="0.25097999999999998"/>
-        <value type="double" value="1"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
       </property>
     </property>
     <property name="panel-4" type="empty">
@@ -55,22 +56,46 @@
       <property name="background-style" type="uint" value="1"/>
       <property name="plugin-ids" type="array">
         <value type="int" value="5"/>
-        <value type="int" value="6"/>
+        <value type="int" value="23"/>
+      </property>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+        <value type="double" value="0"/>
+      </property>
+      <property name="icon-size" type="uint" value="18"/>
+    </property>
+    <property name="panel-5" type="empty">
+      <property name="plugin-ids" type="array">
         <value type="int" value="19"/>
         <value type="int" value="7"/>
+        <value type="int" value="6"/>
       </property>
+      <property name="mode" type="uint" value="0"/>
+      <property name="nrows" type="uint" value="4"/>
+      <property name="output-name" type="string" value="Primary"/>
+      <property name="position" type="string" value="p=0;x=3300;y=18"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="64"/>
+      <property name="icon-size" type="uint" value="18"/>
+      <property name="length" type="uint" value="19"/>
+      <property name="length-adjust" type="bool" value="true"/>
+      <property name="background-style" type="uint" value="2"/>
+      <property name="background-image" type="string" value="/home/arthur/.local/share/bandeja-dropdown/fundo.svg"/>
       <property name="background-rgba" type="array">
         <value type="double" value="0.180392"/>
         <value type="double" value="0.20392199999999999"/>
         <value type="double" value="0.25097999999999998"/>
         <value type="double" value="1"/>
       </property>
-      <property name="icon-size" type="uint" value="18"/>
+      <property name="autohide-behavior" type="uint" value="2"/>
+      <property name="popdown-speed" type="uint" value="0"/>
     </property>
     <property name="panel-1" type="empty">
-      <property name="position" type="string" value="p=0;x=2323;y=18"/>
+      <property name="position" type="string" value="p=0;x=2880;y=18"/>
       <property name="size" type="uint" value="36"/>
-      <property name="length" type="uint" value="42"/>
+      <property name="length" type="uint" value="100"/>
       <property name="output-name" type="string" value="Primary"/>
       <property name="position-locked" type="bool" value="true"/>
       <property name="autohide-behavior" type="uint" value="0"/>
@@ -83,7 +108,6 @@
         <value type="double" value="1"/>
       </property>
       <property name="plugin-ids" type="array">
-        <value type="int" value="1"/>
         <value type="int" value="3"/>
       </property>
     </property>
@@ -106,9 +130,6 @@
     </property>
   </property>
   <property name="plugins" type="empty">
-    <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-icon" type="string" value="view-grid-symbolic"/>
-    </property>
     <property name="plugin-2" type="string" value="tasklist">
       <property name="grouping" type="uint" value="1"/>
       <property name="show-labels" type="bool" value="true"/>
@@ -144,9 +165,9 @@
     </property>
     <property name="plugin-8" type="string" value="clock">
       <property name="mode" type="int" value="2"/>
-      <property name="format" type="string" value="%A, %H:%M · %d/%m/%Y"/>
       <property name="digital-layout" type="uint" value="3"/>
-      <property name="digital-time-format" type="string" value="%A, %H:%M · %d/%m/%Y"/>
+      <property name="digital-time-format" type="string" value="&lt;b&gt;%H:%M&lt;/b&gt; - %d/%m/%Y"/>
+      <property name="tooltip-format" type="string" value="%A, %-d %B %Y"/>
       <property name="command" type="string" value="/home/arthur/.local/bin/calendario-popup"/>
     </property>
     <property name="plugin-9" type="string" value="separator">
@@ -193,6 +214,12 @@
     </property>
     <property name="plugin-22" type="string" value="separator">
       <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-23" type="string" value="launcher">
+      <property name="disable-tooltips" type="bool" value="true"/>
+      <property name="items" type="array">
+        <value type="string" value="bandeja-dropdown.desktop"/>
+      </property>
     </property>
   </property>
 </channel>

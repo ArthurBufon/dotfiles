@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="600">
+  <!-- Fundo do dropdown da bandeja (painel 5). As posições seguem o layout do
+       painel: 4 colunas de 64 px e os espaços abertos no gtk.css. -->
+  <rect width="256" height="600" fill="#2e3440"/>
+  <g font-family="Noto Sans" font-size="11" font-weight="bold" fill="#81a1c1">
+    <text x="16" y="23">Sistema</text>
+    <text x="16" y="142">Apps</text>
+  </g>
+  <line x1="12" y1="117.5" x2="244" y2="117.5" stroke="#3b4252"/>
+</svg>
