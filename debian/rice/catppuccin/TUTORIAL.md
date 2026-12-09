@@ -88,24 +88,11 @@ ln -sfn ~/dotfiles/debian/rice/catppuccin/rofi/config.rasi ~/.config/rofi/config
 
 Abra um novo Zsh com `exec zsh` e teste o launcher com `rofi -show drun`.
 
-## 7. Troque o Fastfetch
-
-```bash
-mkdir -p ~/.config/fastfetch
-ln -sfn ~/dotfiles/debian/rice/catppuccin/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
-ln -sfn ~/dotfiles/debian/rice/catppuccin/fastfetch/anime.txt ~/.config/fastfetch/anime.txt
-fastfetch
-```
-
-O layout usa ícones Nerd Font, então o Kitty precisa estar com a JetBrainsMono Nerd Font. A arte fica à esquerda, em rosa pastel. À direita aparecem as seções **SYSTEM**, **HARDWARE** e **INTERFACE**, com moldura azul-céu.
-
-Para trocar a arte, substitua o conteúdo de `anime.txt`. Para trocar as cores, edite `config.jsonc`: o rosa é `38;2;245;189;230` e o azul-céu é `38;2;137;220;235`, no formato `38;2;R;G;B`.
-
-## 8. Obsidian
+## 7. Obsidian
 
 No cofre, abra **Configurações → Aparência → Temas → Gerenciar**, instale o tema **Catppuccin** e ative-o. Nas opções do tema, escolha o sabor Mocha.
 
-## 9. Finalize
+## 8. Finalize
 
 Escolha um wallpaper escuro em tons de lilás ou azul e saia/entre na sessão.
 
@@ -124,7 +111,4 @@ xfce4-panel -r
 sed -i 's/^include mocha.conf$/include nord.conf/' ~/.config/kitty/kitty.conf
 ln -sfn ~/dotfiles/debian/rice/nord/starship.toml ~/.config/starship.toml
 ln -sfn ~/dotfiles/debian/rice/nord/rofi/config.rasi ~/.config/rofi/config.rasi
-mkdir -p ~/.config/fastfetch
-ln -sfn ~/dotfiles/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
-ln -sfn ~/dotfiles/fastfetch/anime ~/.config/fastfetch/anime
 ```

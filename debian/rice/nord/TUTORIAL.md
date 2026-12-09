@@ -14,6 +14,7 @@ sudo apt install -y \
   fonts-noto-core \
   fonts-noto-cjk \
   kitty \
+  fastfetch \
   zsh \
   picom \
   redshift \
@@ -159,6 +160,19 @@ cp -a ~/dotfiles/kitty/.config/kitty/. ~/.config/kitty/
 ```
 
 Reabra o Kitty. Os perfis locais apontam para pastas em `~/projects`; ajuste os caminhos se seus projetos estiverem em outro lugar. As sessões SSH exigem acesso e chaves configurados na nova máquina.
+
+### Fastfetch
+
+O `fastfetch` mostra a [arte em braille](fastfetch/anime.txt) em rosa pastel à esquerda. À direita, ele mostra as seções **SYSTEM**, **HARDWARE** e **INTERFACE** com ícones Nerd Font, numa moldura azul-céu pastel. Os ícones dependem da JetBrainsMono Nerd Font configurada no Kitty.
+
+```bash
+mkdir -p ~/.config/fastfetch
+ln -sfn ~/dotfiles/debian/rice/nord/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
+ln -sfn ~/dotfiles/debian/rice/nord/fastfetch/anime.txt ~/.config/fastfetch/anime.txt
+fastfetch
+```
+
+Para trocar a arte, substitua o conteúdo de `anime.txt`. As cores ficam em `config.jsonc` no formato `38;2;R;G;B`: o rosa é `38;2;245;189;230` (`#F5BDE6`) e o azul-céu é `38;2;137;220;235` (`#89DCEB`).
 
 ## 6. Configure o prompt e as listagens
 

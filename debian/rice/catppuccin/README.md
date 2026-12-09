@@ -10,7 +10,6 @@ Variação do [rice Nord](../nord/README.md) com a paleta [Catppuccin](https://c
 - Starship: mesmo layout do Nord com a paleta Mocha, em [starship.toml](starship.toml)
 - Rofi: mesmo launcher com a paleta Mocha, em [rofi/config.rasi](rofi/config.rasi)
 - Topbar: fundo `#1E1E2E` e CSS em [gtk-3.0/gtk.css](gtk-3.0/gtk.css)
-- Fastfetch: arte em braille e moldura com ícones Nerd Font nas cores pastel rosa `#F5BDE6` e azul-céu `#89DCEB`, em [fastfetch/](fastfetch/)
 - Obsidian: tema comunitário Catppuccin
 
 Continuam iguais: fontes, painéis, Picom, atalhos, Redshift, energia da tela e as cores do `dircolors` Nord, que combinam com o Mocha.
