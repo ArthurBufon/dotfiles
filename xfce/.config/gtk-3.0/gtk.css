@@ -1,6 +1,7 @@
 /* Topbar baseada no rice Nordic de json1c: https://pastebin.com/N4VFdRB3 */
-/* Cantos de baixo arredondados. A topbar visível é só o painel 1, com a largura toda;
-   relógio (painel 3) e seta (painel 4) ficam transparentes por cima dele. */
+/* Cantos de baixo arredondados. A topbar é só o painel 1, com a largura toda,
+   e o relógio e a seta ficam dentro dele. Não sobreponha outro painel à topbar:
+   o XFCE não garante qual fica por cima, e o de baixo some. */
 #XfcePanelWindow {
   border: none;
   border-radius: 0 0 12px 12px;
@@ -15,7 +16,9 @@
   color: #eceff4;
   border: 0;
   box-shadow: none;
-  margin: 3px 4px;
+  /* A esquerda tem 42 px a mais, a largura da seta à direita, para o relógio
+     ficar no centro da tela. */
+  margin: 3px 4px 3px 46px;
   padding: 0 10px;
   border-radius: 6px;
 }

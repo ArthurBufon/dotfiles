@@ -1,0 +1,118 @@
+format = """
+$os\
+$username\
+$directory\
+$git_branch\
+$git_status\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+$docker_context\
+$line_break\
+$character"""
+add_newline = true
+palette = "catppuccin_mocha"
+
+[os]
+disabled = false
+style = "bold mauve"
+format = "[$symbol]($style)"
+
+[os.symbols]
+Windows = ""
+Debian = "󰣚"
+Ubuntu = ""
+Linux = "󰌽"
+
+[username]
+show_always = true
+style_user = "bold lavender"
+style_root = "bold red"
+format = "[ $user]($style)"
+
+[directory]
+style = "bold blue"
+format = "[   󰉋 $path]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = " "
+style = "mauve"
+format = "[   $symbol$branch]($style)"
+
+[git_status]
+style = "pink"
+format = "([ $all_status$ahead_behind]($style))"
+
+[c]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[rust]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[golang]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[nodejs]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[php]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[java]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[kotlin]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[haskell]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[python]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[docker_context]
+symbol = ""
+style = "sapphire"
+format = "[   $symbol]($style)"
+
+[line_break]
+disabled = false
+
+[character]
+format = "$symbol"
+success_symbol = "[❯ ](bold mauve)"
+error_symbol = "[❯ ](bold red)"
+
+[palettes.catppuccin_mocha]
+mauve = "#CBA6F7"
+pink = "#F5C2E7"
+red = "#F38BA8"
+sapphire = "#74C7EC"
+blue = "#89B4FA"
+lavender = "#B4BEFE"

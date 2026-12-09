@@ -1,0 +1,92 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    display-drun: "Aplicativos";
+    display-run: "Comandos";
+    display-window: "Janelas";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 11";
+    matching: "fuzzy";
+}
+
+* {
+    base: #1e1e2e;
+    surface0: #313244;
+    surface1: #45475a;
+    overlay0: #6c7086;
+    subtext1: #bac2de;
+    text: #cdd6f4;
+    mauve: #cba6f7;
+
+    background-color: transparent;
+    text-color: @subtext1;
+}
+
+window {
+    width: 640px;
+    border: 2px;
+    border-color: @mauve;
+    border-radius: 14px;
+    background-color: @base;
+    padding: 18px;
+}
+
+mainbox {
+    spacing: 14px;
+}
+
+inputbar {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: @surface0;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @mauve;
+    padding: 0 10px 0 0;
+}
+
+entry {
+    placeholder: "Buscar aplicativo...";
+    placeholder-color: @overlay0;
+    text-color: @text;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 6px;
+}
+
+element {
+    padding: 10px 12px;
+    border-radius: 9px;
+    spacing: 12px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @subtext1;
+}
+
+element selected.normal {
+    background-color: @surface1;
+    text-color: @text;
+}
+
+element-icon {
+    size: 28px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
+
+message {
+    padding: 10px;
+    border-radius: 9px;
+    background-color: @surface0;
+}

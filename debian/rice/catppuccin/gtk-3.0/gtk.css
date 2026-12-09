@@ -1,0 +1,54 @@
+/* Topbar do rice Nord com a paleta Catppuccin Mocha */
+#XfcePanelWindow {
+  border: none;
+  border-radius: 0;
+}
+
+#clock-button {
+  background: transparent;
+  color: #cdd6f4;
+  border: 0;
+  box-shadow: none;
+  /* A esquerda tem 42 px a mais, a largura da seta à direita, para o relógio
+     ficar no centro da tela. */
+  margin: 3px 4px 3px 46px;
+  padding: 0 10px;
+  border-radius: 6px;
+}
+
+#clock-button:hover {
+  background-color: rgba(205, 214, 244, 0.10);
+}
+
+#pulseaudio-button:hover,
+#xfce4-power-manager-plugin box:hover {
+  background-color: rgba(205, 214, 244, 0.10);
+}
+
+.xfce4-panel .tasklist button {
+  color: #cdd6f4;
+  background-color: #1e1e2e;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+  padding: 0 5px;
+}
+
+.xfce4-panel .tasklist button:hover,
+.xfce4-panel .tasklist button:checked {
+  background-color: #313244;
+  border-bottom-color: #cba6f7;
+}
+
+#pulseaudio-button,
+#xfce4-power-manager-plugin box {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 3px 1px;
+  border-radius: 6px;
+}
+
+#whiskermenu-button {
+  color: #cba6f7;
+}

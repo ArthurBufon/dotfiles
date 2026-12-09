@@ -10,7 +10,7 @@ Rice escuro, limpo e discreto para Debian 13 com XFCE em X11. A base é a paleta
 - Fonte do terminal: JetBrainsMono Nerd Font 10
 - Terminal: Kitty com paleta Nord e transparência de 92%
 - Shell: Zsh com badges pill Starship e eza com ícones
-- Topbar: 36 px, `#2E3440`, encostada no topo e com os cantos de baixo arredondados; relógio e seta ficam em painéis transparentes por cima; um painel transparente reserva espaço apenas no monitor principal
+- Topbar: 36 px, `#2E3440`, encostada no topo e com os cantos de baixo arredondados; relógio e seta ficam dentro do próprio painel da topbar; um painel transparente reserva espaço apenas no monitor principal
 - Painel: relógio central no formato `HH:MM - dd/mm/aaaa`, com a hora em negrito e uma setinha à direita
 - Bandeja: dropdown aberto pela setinha, com as seções **Sistema** (som, bateria, Bluetooth, rede, idioma) e **Apps** (apps abertos)
 - Calendário: popup próprio em Nord no lugar do calendário padrão do relógio

@@ -38,6 +38,7 @@ dotfiles/
 
 - histórico compartilhado do shell, sem duplicatas
 - [rice Nord para Debian/XFCE](debian/rice/nord/README.md), incluindo um launcher Rofi
+- [rice Catppuccin](debian/rice/catppuccin/README.md), a mesma base com a paleta Mocha
 - completion aproximado e sem distinção entre maiúsculas e minúsculas
 - inicialização do prompt [Starship](https://starship.rs/)
 - autosuggestions e syntax highlighting do Zsh
@@ -49,6 +50,7 @@ dotfiles/
 | --- | --- |
 | [Cursor](cursor/arthur-nord.code-profile) | perfil com configurações, atalhos, extensões e estado do aplicativo |
 | [Rice Nord](debian/rice/nord/TUTORIAL.md) | configuração de desktop no Debian 13, XFCE e X11 |
+| [Rice Catppuccin](debian/rice/catppuccin/TUTORIAL.md) | troca das cores do rice Nord para Catppuccin Mocha |
 | [Blueman](debian/blueman/guia.md) | instalação do gerenciador Bluetooth |
 | [MPV](mpv/guia.md) | configuração e atalhos do player |
 | [Redshift](redshift/guia.md) | temperatura de cor e inicialização automática |
